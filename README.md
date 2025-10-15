@@ -1,44 +1,168 @@
-# Bare Context Network
-This project is a starter template for a generic context-network (more info at https://jwynia.github.io/context-networks/). It can be used as a collaboration context manager for a wide range of projects. They are used for software projects, writing projects of all kinds (fiction, non-fiction, marketing, technical, etc.), building knowledge bases, managing research and analysis and more.
+# Entanq
 
-This particular template repository is generic so that it isn't aimed at any one of those project types. Other templates exist (or will soon) that are aimed at common project types. Look at those and use one if it seems like a good match. But, if not, use this one.
+**Extensible Network for Translating Agent Native Queries**
+
+Entanq is a Universal Agent Gateway that enables seamless communication and collaboration between AI agents using different protocols. It acts as a protocol translation and orchestration service, breaking down silos in the AI agent ecosystem.
+
+## Overview
+
+AI agents today speak different languages—OpenCode, OpenAI's Agent Protocol, IBM's ACP, and countless proprietary formats. Entanq solves this by:
+
+- **Protocol Translation**: Convert between native agent protocols and standardized interfaces
+- **Agent Discovery**: Find agents by their capabilities, not just their names
+- **Multi-Agent Orchestration**: Coordinate complex workflows across multiple agents
+- **Decentralized Communication**: Support both centralized and peer-to-peer agent networks
+
+## Standard Protocols
+
+Entanq exposes four standardized protocols:
+
+1. **A2A (Agent-to-Agent)**: JSON-RPC 2.0 protocol for task delegation and coordination
+2. **MCP (Model Context Protocol)**: Tool registration, invocation, and context management
+3. **AG-UI (Agent-User Interface)**: Real-time event streaming for interactive UIs
+4. **ANP (Agent Network Protocol)**: Decentralized discovery using .well-known and DIDs
+
+## Current Status
+
+**Phase**: Planning & Architecture
+**Version**: 0.1.0 (Pre-release)
+
+The project architecture is fully designed and documented in the context network. Implementation will follow a 5-phase approach:
+
+1. **Phase 1**: Core Infrastructure (database, authentication, base services)
+2. **Phase 2**: Protocol Implementation (A2A, MCP, AG-UI, ANP endpoints)
+3. **Phase 3**: Translation Layer (OpenCode, OpenAI, IBM ACP translators)
+4. **Phase 4**: Orchestration (multi-agent workflows)
+5. **Phase 5**: Production Features (monitoring, security, documentation)
+
+**Estimated Timeline**: 190 days (~6.3 months)
+
+## Documentation
+
+Comprehensive documentation is maintained in the [context network](./context-network/):
+
+- **[Project Definition](./context-network/foundation/project_definition.md)**: Vision, objectives, and scope
+- **[Architecture](./context-network/foundation/structure.md)**: System design and components
+- **[Protocols](./context-network/elements/protocols/)**: Detailed protocol specifications
+- **[Core Services](./context-network/elements/core-services/)**: Service architecture and design
+- **[Roadmap](./context-network/planning/roadmap.md)**: Implementation plan and timeline
 
 ## Getting Started
-Context networks are intended to be used with an LLM agent that has file access to all of the files in the project folder. For people in software development professions, that can be agents they write. But, for most people, the easiest access to such agents is via IDE coding tools.
 
-Set up the prompts (see below) and start a planning conversation and describe your project, your goals, your constraints, etc. When the plan looks good, let it enhance the context network. Then start with real tasks for the project.
+### For Contributors
 
-## Cost
-Because context networks are a relatively cutting-edge approach to collaboration with LLM AI agents, these tools do cost money and some of the best of them can cost more money than you may be expecting. The costs on such things are dropping and much of what we're doing with context networks is figuring out the ways to work that will be more widespread next year and beyond, when these costs drop. If these tools are too expensive for your budget, that probably means you need to wait a bit.
+This project uses a [context network](https://jwynia.github.io/context-networks/) for AI agent collaboration. If you're using an LLM coding assistant (Cursor, Cline, etc.):
 
-## Tools
-Cursor (https://www.cursor.com/) is an all-in-one that comes with LLM chat and an agent that can act on the files.
+1. Review [CLAUDE.md](./CLAUDE.md) for agent collaboration guidelines
+2. Start with the [context network discovery guide](./context-network/discovery.md)
+3. Use planning mode to understand the architecture before making changes
+4. Follow the phase-based implementation plan in the roadmap
 
-Cursor is built on VSCode (https://code.visualstudio.com/), which is a more generic code/text editor that can have plugins added. One we use a lot with context networks is Cline (https://cline.bot/). Cline's agent can be pointed at a wide range of LLM APIs that you use your own keys/billing for or their own management of that. A popular solution is to use OpenRouter (https://openrouter.ai/) which lets you use most of the LLM models available today.
+### For Agent Developers
 
-## Patterns
-### Prompts
-For whatever agent you use, you need to include instructions in the system prompt or custom instructions that tell it about context networks and how to navigate them. The prompt in /inbox/custom-instructions-prompt.md is the one a lot of people are using for Cline with Claude Sonnet as the model.
+Want to integrate your agent with Entanq? Check out:
 
-Add it in either your agent's configuration screen or via it's file-based prompt management system.
+- [Protocol Selection Guide](./context-network/elements/protocols/index.md#protocol-selection-guide)
+- [A2A Protocol Specification](./context-network/elements/protocols/a2a/overview.md)
+- [MCP Protocol Specification](./context-network/elements/protocols/mcp/overview.md)
 
-### Plan/Act and Specific Scope
-Cline and many other agents have multiple modes, usually offering one that lets you have a conversation with it separate from it taking action on files. In Cline, that's "Plan". In that mode, it won't make any changes to your files.
+## Technology Stack
 
-Use that mode aggressively to get to a specific plan for what will happen when you toggle to act. That plan should have a clear definition of what "done" will look like, should be as close to a single action as possible.
+- **Language**: TypeScript
+- **Framework**: Hono (lightweight, fast web framework)
+- **Database**: PostgreSQL 16+ (with JSONB support)
+- **Cache**: Redis 7+ (sessions, rate limiting, pub/sub)
+- **ORM**: Drizzle
+- **Validation**: Zod
+- **Testing**: Vitest
+- **Observability**: OpenTelemetry, Pino
+- **Deployment**: Docker, Docker Compose (Kubernetes planned for v1.1)
 
-That often means that the action is to detail out a list of tasks that you'll actually have the agent do separately, one at a time. The "do one thing" can mean break the existing scope down another level to get to a more detailed plan. 
+## Project Principles
 
-Basically, the more specific the action that Act mode or its equivalent is given, the better job it will do at managing token budget, at not volunteering to do a bunch of extra things,  and the more likely it does something you've already had a chance to approve.
+Entanq is guided by four core values:
 
-### Monitor and Interrupt
-The more you actually read and monitor what your agent is doing for anything that you disagree with or sounds incorrect and step in to interrupt, the better your context network will mature. Like hiring a new assistant, where for the first few weeks, you have to tell them your preferences and ways you want things done, it pays off over the long haul.
+1. **Interoperability**: Break down silos between AI agent ecosystems
+2. **Openness**: Use open standards, document clearly, enable community participation
+3. **Reliability**: Build trustworthy infrastructure with proper error handling and monitoring
+4. **Developer Experience**: Make integration easy with clear docs and sensible defaults
 
-Interrupt, flip to Plan mode, and ask things like:
+See [design principles](./context-network/foundation/principles.md) for complete details.
 
-* How can we document into the context network a way of working so we don't repeat (the problem/misunderstanding above)?
-* I'd really prefer we always write out a plan with tasks before doing things ad hoc. How can we clarify what's in the context network to make that our process going forward?
+## Use Cases
 
+- **Multi-Agent Development**: Coordinate specialized agents (frontend, backend, testing, deployment)
+- **Tool Sharing**: Register tools once, use them across any agent via MCP
+- **Agent Discovery**: Find the right agent for a task based on capabilities
+- **Protocol Migration**: Gradually migrate from proprietary protocols to open standards
+- **Federated Networks**: Build decentralized agent networks with ANP
 
-### Retrospective
-At the end of tasks and periodically AS a new task, ask how things could be improved. For task end, "What from this conversation and task should be documented in the context network?" For periodic retrospectives, "What have we learned in this project that could be used to improve the context network for our efforts going forward?"
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                     Client Layer                        │
+│              (Web Apps, CLI Tools, Agents)              │
+└─────────────────┬───────────────────────────────────────┘
+                  │
+                  ▼ Standard Protocols (A2A, MCP, AG-UI, ANP)
+┌─────────────────────────────────────────────────────────┐
+│              Universal Agent Gateway (Entanq)           │
+│                                                         │
+│  Protocol Interfaces → Translation Engine →            │
+│  Registry & Discovery → Orchestration Engine           │
+└─────────────────┬───────────────────────────────────────┘
+                  │
+                  ▼ Native Protocols
+┌─────────────────────────────────────────────────────────┐
+│                     Agent Layer                         │
+│  OpenCode | OpenAI | IBM ACP | Custom Agents           │
+└─────────────────────────────────────────────────────────┘
+```
+
+See [architecture documentation](./context-network/foundation/structure.md) for detailed diagrams and component descriptions.
+
+## Contributing
+
+We welcome contributions! Before starting:
+
+1. Read the [project definition](./context-network/foundation/project_definition.md) to understand our vision
+2. Review the [roadmap](./context-network/planning/roadmap.md) to see what's planned
+3. Check the [principles](./context-network/foundation/principles.md) that guide our decisions
+4. If using AI agents for development, follow the guidelines in [CLAUDE.md](./CLAUDE.md)
+
+## Community
+
+- **Issues**: Report bugs or request features via GitHub Issues
+- **Discussions**: Join conversations about agent interoperability
+- **Documentation**: Help improve docs in the context network
+
+## Roadmap
+
+**v1.0** (Target: Q2 2025)
+- Core 4 protocols (A2A, MCP, AG-UI, ANP)
+- Translation for OpenCode, OpenAI, IBM ACP
+- Basic multi-agent orchestration
+- Docker deployment
+
+**v1.1** (Post-MVP)
+- Kubernetes deployment
+- Advanced orchestration (parallel, conditional)
+- Additional protocol translators
+
+**v2.0** (Future)
+- Multi-region deployment
+- Plugin system for custom translators
+- Full decentralized operation
+
+See [detailed roadmap](./context-network/planning/roadmap.md).
+
+## License
+
+MIT License - see [LICENSE](./LICENSE) for details.
+
+## Acknowledgments
+
+This project uses a [context network](https://jwynia.github.io/context-networks/) for AI-agent collaboration, enabling systematic documentation and knowledge management throughout development.
+
+Built with the assistance of Claude Code and other AI development tools.
